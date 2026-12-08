@@ -2,12 +2,12 @@
 
 ```javascript
 // 1. Uncorrected Values
-// These are the raw calculation of heatpulse velocities from the outer and inner probe sets. unit is cm/h
+// These are the raw calculation of heat-pulse velocities from the outer and inner probe sets. unit is cm/h
 const UncorrectedOuter = getValueFromData(message.uplink_message.decoded_payload.data, "uncorrected-outer");
 const UncorrectedInner = getValueFromData(message.uplink_message.decoded_payload.data, "uncorrected-inner");
 
 // 2. Applying Baseline Asymmetric Offsets
-// Offsets are applied to account for sensor missalignment during installation.
+// Offsets are applied to account for sensor misalignment during installation.
 // Offsets larger than +/- 5cm/h are not recommended - please refer to user manual.
 // The offset values (bao_outer, bao_inner) are added to the uncorrected readings, and negative BAO will subtract from a positive direct reading.
 const Vh_baoc_outer = UncorrectedOuter + bao_outer;
@@ -33,7 +33,7 @@ const outer_sapflow = (Vs_outer * outer_sapwood_annulus) / 1000;
 const inner_sapflow = (Vs_inner * inner_sapwood_annulus) / 1000;
 
 // 6. Remainder Sap Flow
-// User is given two options to calculate teh remainder sap flow, 1st is linear decay and the 2nd is use vc_inner.
+// User is given two options to calculate the remainder sap flow, 1st is linear decay and the 2nd is use vc_inner.
 // Remainder sapflow is calculated when the sapwood depth is greater than the probe edge.
 // Here, the "linear_decay" method uses half of the inner sap velocity to calculate the flow in the remainder.
 let rem_sapflow = 0;
